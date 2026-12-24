@@ -1,0 +1,166 @@
+
+> formbrio@1.0.0 verify
+> npm run typecheck && npm run lint && npm test && npm run test:db && npm run build && npm run build:native && npm run test:web && npm run test:accounts
+
+
+> formbrio@1.0.0 typecheck
+> tsc --noEmit
+
+
+> formbrio@1.0.0 lint
+> eslint src App.tsx index.ts --max-warnings 0
+
+
+> formbrio@1.0.0 test
+> jest --runInBand
+
+PASS src/community/domain.test.ts
+PASS src/cloud/transport.test.ts
+PASS src/model.test.ts
+PASS src/training/model.test.ts
+PASS src/store.test.ts
+PASS src/cloud/chunks.test.ts
+
+Test Suites: 6 passed, 6 total
+Tests:       37 passed, 37 total
+Snapshots:   0 total
+Time:        0.65 s, estimated 1 s
+Ran all test suites.
+
+> formbrio@1.0.0 test:db
+> node --test supabase/test/*.test.mjs
+
+✔ anonymous requests have no access to private or community data (1318.242971ms)
+✔ snapshot writes are owner-only, compare-and-swap, and constrained (26.155937ms)
+✔ new account publishes only its own profile and cannot self-verify (47.305546ms)
+✔ friendship consent controls posts, reactions, messages and media (113.336675ms)
+✔ private group membership needs owner approval before reading or posting (35.439112ms)
+✔ rating changes invalidate verification and opting out removes standings (87.664831ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1932.299672
+
+> formbrio@1.0.0 build
+> expo export --platform web --max-workers 2 && node scripts/web.mjs
+
+Starting Metro Bundler
+Web ./index.ts ▓▓▓▓▓▓▓▓░░░░░░░░ 55.0% ( 95/161)
+Web ./index.ts ▓▓▓▓▓▓▓▓░░░░░░░░ 55.0% (155/237)
+Web ./index.ts ▓▓▓▓▓▓▓▓░░░░░░░░ 55.0% ( 205/1940)
+Web ./index.ts ▓▓▓▓▓▓▓▓░░░░░░░░ 55.0% ( 789/1965)
+Web ./index.ts ▓▓▓▓▓▓▓▓▓▓░░░░░░ 63.3% (1563/1965)
+Web ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 96.2% (2009/2048)
+Web Bundled 22857ms index.ts (2101 modules)
+
+› Assets (8):
+assets/lift.f31fbf37bb13f405c01af1d6a7a291b9.png (2.03 MB)
+assets/ride.e1461f65b83d8f91aec76a2f00669042.png (1.72 MB)
+assets/tempo.e867d432df83e720e5c857d7db0e8faa.png (1.78 MB)
+node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.51b6ad87261f18b6433ec52871ddfabc.ttf (342 kB)
+node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.137ab18bace28dd0bd83eb3b8ed2bc54.ttf (343 kB)
+node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.a5f35888d2da465de352e0dcfaf33324.ttf (344 kB)
+node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.6e237de4f1f413afa2fcc45c77ac343a.ttf (344 kB)
+node_modules/@expo-google-fonts/inter/800ExtraBold/Inter_800ExtraBold.6016034293c084aa0c056e83938bf1cc.ttf (345 kB)
+
+› web bundles (1):
+_expo/static/js/web/index-b9bc3cc5e56e20f0e705432bf1d2e71f.js (2.85 MB)
+
+› Files (3):
+favicon.ico (14.5 kB)
+index.html (1.21 kB)
+metadata.json (49 B)
+
+Exported: dist
+
+> formbrio@1.0.0 build:native
+> expo export --platform ios --platform android --output-dir dist-native --max-workers 2
+
+Starting Metro Bundler
+iOS ./index.ts ▓▓░░░░░░░░░░░░░░ 14.1% ( 64/211)
+Android ./index.ts ▓░░░░░░░░░░░░░░░ 10.5% ( 33/162)
+iOS ./index.ts ▓▓▓▓▓▓░░░░░░░░░░ 37.7% (254/417)
+Android ./index.ts ▓▓▓▓░░░░░░░░░░░░ 25.8% (161/317)
+iOS ./index.ts ▓▓▓▓▓▓░░░░░░░░░░ 43.6% ( 323/2162)
+Android ./index.ts ▓▓▓▓░░░░░░░░░░░░ 28.3% (192/365)
+iOS ./index.ts ▓▓▓▓▓▓░░░░░░░░░░ 43.6% ( 540/2248)
+Android ./index.ts ▓▓▓▓░░░░░░░░░░░░ 30.1% ( 349/2181)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓░░░ 81.5% (2030/2248)
+Android ./index.ts ▓▓▓▓░░░░░░░░░░░░ 30.1% ( 349/2181)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 92.3% (2160/2248)
+Android ./index.ts ▓▓▓▓▓▓▓▓▓░░░░░░░ 60.3% (1705/2196)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 95.6% (2239/2298)
+Android ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░ 90.8% (2136/2242)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 95.6% (2312/2431)
+Android ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 95.0% (2283/2406)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.7% (2524/2528)
+Android ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (2525/2525)
+iOS Bundled 35168ms index.ts (2528 modules)
+iOS ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.7% (2524/2528)
+Android ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (2525/2525)
+Android ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (2525/2525)
+Android Bundled 38767ms index.ts (2525 modules)
+Android ./index.ts ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░ 99.9% (2525/2525)
+
+› Assets (8):
+assets/lift.png (2.03 MB)
+assets/ride.png (1.72 MB)
+assets/tempo.png (1.78 MB)
+node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf (342 kB)
+node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf (343 kB)
+node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf (344 kB)
+node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf (344 kB)
+node_modules/@expo-google-fonts/inter/800ExtraBold/Inter_800ExtraBold.ttf (345 kB)
+
+› ios bundles (1):
+_expo/static/js/ios/index-893e5526dc5431bd058d4b556d191aaa.hbc (4.74 MB)
+
+› android bundles (1):
+_expo/static/js/android/index-d89400295509e91bfbbc6f4549bb26b2.hbc (4.75 MB)
+
+› Files (1):
+metadata.json (1.25 kB)
+
+Exported: dist-native
+
+> formbrio@1.0.0 test:web
+> node scripts/browser.mjs
+
+PASS dashboard / 1280
+PASS onboard /welcome 390
+PASS nutrition / 390
+PASS checkRecovery /recovery 320
+PASS checkTraining /train 390
+PASS checkCommunity /social 390
+PASS layout / 1440
+
+> formbrio@1.0.0 test:accounts
+> node scripts/browser.mjs accounts
+
+Starting Metro Bundler
+Web Bundled 2244ms index.ts (2101 modules)
+
+› Assets (8):
+assets/lift.f31fbf37bb13f405c01af1d6a7a291b9.png (2.03 MB)
+assets/ride.e1461f65b83d8f91aec76a2f00669042.png (1.72 MB)
+assets/tempo.e867d432df83e720e5c857d7db0e8faa.png (1.78 MB)
+node_modules/@expo-google-fonts/inter/400Regular/Inter_400Regular.51b6ad87261f18b6433ec52871ddfabc.ttf (342 kB)
+node_modules/@expo-google-fonts/inter/500Medium/Inter_500Medium.137ab18bace28dd0bd83eb3b8ed2bc54.ttf (343 kB)
+node_modules/@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.a5f35888d2da465de352e0dcfaf33324.ttf (344 kB)
+node_modules/@expo-google-fonts/inter/700Bold/Inter_700Bold.6e237de4f1f413afa2fcc45c77ac343a.ttf (344 kB)
+node_modules/@expo-google-fonts/inter/800ExtraBold/Inter_800ExtraBold.6016034293c084aa0c056e83938bf1cc.ttf (345 kB)
+
+› web bundles (1):
+_expo/static/js/web/index-c3e461e63751316783be0cf47afe74f7.js (2.85 MB)
+
+› Files (3):
+favicon.ico (14.5 kB)
+index.html (1.21 kB)
+metadata.json (49 B)
+
+Exported: .expo/session-test
+PASS accounts /profile 390

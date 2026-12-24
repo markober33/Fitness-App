@@ -90,6 +90,6 @@ Scope follows the mobile-first Night-1 directive. Real provider certification, a
 - [x] Supply ten video scripts and outreach templates.
 - [x] Detail each day of a 30-day first-1,000-user campaign.
 - [x] Define pricing, upgrade moments and measurable retention goals.
-- [ ] Document setup commands, capabilities and technical decisions.
-- [ ] Report actual verification, environment limits and three next actions.
-- [ ] Commit milestones and check remote publication or document recovery.
+- [x] Document setup commands, capabilities and technical decisions.
+- [x] Report actual verification, environment limits and three next actions.
+- [x] Commit milestones and check remote publication or document recovery.
