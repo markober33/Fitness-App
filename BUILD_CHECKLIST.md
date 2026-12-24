@@ -11,21 +11,21 @@ Scope follows the mobile-first Night-1 directive. Real provider certification, a
 
 ## 2 · Foundation and data
 
-- [ ] Pin Expo, native, web and TypeScript dependencies in a lockfile.
-- [ ] Configure strict type checks, lint and Jest.
-- [ ] Define local sample data and a clean athlete state.
-- [ ] Persist local changes independently of hosted accounts.
-- [ ] Implement authentication and session observation.
-- [ ] Protect private snapshots with owner checks and revision control.
-- [ ] Migrate community, messaging, competition and storage policies.
-- [ ] Seed representative PostgreSQL data.
-- [ ] Test migrations, policy isolation and conflicting updates locally.
-- [ ] Test set logging, records, routines and training summaries.
-- [ ] Test location filtering and duration or distance math.
-- [ ] Test local social actions and competition scores.
-- [ ] Test meal arithmetic, barcode lookup and validation.
-- [ ] Test recovery summaries and personalized programming.
-- [ ] Pass core tests before screen implementation.
+- [x] Pin Expo, native, web and TypeScript dependencies in a lockfile.
+- [x] Configure strict type checks, lint and Jest.
+- [x] Define local sample data and a clean athlete state.
+- [x] Persist local changes independently of hosted accounts.
+- [x] Implement authentication and session observation.
+- [x] Protect private snapshots with owner checks and revision control.
+- [x] Migrate community, messaging, competition and storage policies.
+- [x] Seed representative PostgreSQL data.
+- [x] Test migrations, policy isolation and conflicting updates locally.
+- [x] Test set logging, records, routines and training summaries.
+- [x] Test location filtering and duration or distance math.
+- [x] Test local social actions and competition scores.
+- [x] Test meal arithmetic, barcode lookup and validation.
+- [x] Test recovery summaries and personalized programming.
+- [x] Pass core tests before screen implementation.
 
 ## 3 · Product
 

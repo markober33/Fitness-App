@@ -1,5 +1,8 @@
 import {
   athlete,
+  choices,
+  savedFromPost,
+  saveFromPost,
   canRead,
   challenges,
   demoCommunity,
@@ -17,7 +20,7 @@ import {
   type Person,
   type Post,
 } from './domain';
-import type { AppState } from '../model';
+import { demo, fresh } from '../model';
 import { emptyTraining, upperBody } from '../training/model';
 
 const now = Date.UTC(2026, 3, 2, 12);
@@ -34,7 +37,7 @@ const person: Person = {
   country: 'USA',
 };
 const user = {
-  profile: { ...person, compete: true, shareRegion: false } as AppState['profile'],
+  profile: { ...fresh().profile, ...person, compete: true, shareRegion: false },
   training: emptyTraining(),
 };
 const data = reduceCommunity(demoCommunity(id, now), id, { type: 'profile', data: person });
@@ -200,5 +203,30 @@ describe('social access', () => {
       data: { kind: 'Cycling', km: 3.27, minutes: 20 },
     });
     for (const post of data.posts) expect(readAttachment(post.attachment)).toEqual(post.attachment);
+  });
+});
+
+describe('post to plan', () => {
+  it('offers all six sources without leaking private IDs, locations, times or portions', () => {
+    const list = choices(demo(now));
+    expect(new Set(list.map((item) => item.category)).size).toBe(6);
+    const meal = list.find((item) => item.category === 'Meal');
+    expect(meal?.attachment.data).toMatchObject({ id: 'shared' });
+    expect(meal?.attachment.data).not.toHaveProperty('portion');
+    const activity = list.find((item) => item.category === 'Activity');
+    expect(activity?.attachment.data).not.toHaveProperty('name');
+    expect(activity?.attachment.data).not.toHaveProperty('time');
+  });
+  it('saves independent, editable copies and never overwrites subsequent edits', () => {
+    const initial = fresh();
+    const [routine, recipe] = data.posts;
+    const one = saveFromPost(initial, routine);
+    const two = saveFromPost(one, recipe);
+    expect(savedFromPost(two, routine)).toBe(true);
+    expect(two.recipes[0]).toMatchObject({ id: 'recipe-post-post2', kcal: 440 });
+    two.training.routines[0].sets[0].kg = 400;
+    expect(saveFromPost(two, routine)).toBe(two);
+    expect(routine.attachment?.kind === 'routine' && routine.attachment.data.sets[0].kg).toBe(20);
+    expect(initial.training.routines).toEqual([]);
   });
 });

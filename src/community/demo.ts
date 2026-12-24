@@ -84,7 +84,7 @@ export function demoCommunity(userId: string, now = Date.now()) {
         kind: 'recipe',
         data: {
           id: 'oats',
-          name: 'Blueberry overnight oats',
+          name: 'Blueberry chia oats',
           servings: 1,
           kcal: 440,
           protein: 28,

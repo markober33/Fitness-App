@@ -50,7 +50,14 @@ export function reduceCommunity(
     ensure(p.score === null || (Number.isInteger(p.score) && p.score >= 0 && p.score <= 1000));
     return {
       ...state,
-      people: [...state.people.filter((old) => old.id !== actor), { ...p, verified: false }],
+      people: [
+        ...state.people.filter((old) => old.id !== actor),
+        {
+          ...p,
+          ...(p.score === null ? { city: '', county: '', state: '', country: '' } : {}),
+          verified: !!self?.verified && p.score === self.score,
+        },
+      ],
       enrollments:
         p.score === null ? state.enrollments.filter((e) => e.user_id !== actor) : state.enrollments,
     };
