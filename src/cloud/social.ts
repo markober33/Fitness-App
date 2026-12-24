@@ -39,10 +39,15 @@ export async function uploadMedia(uri: string, mimeType: string): Promise<string
   const extension = formats.get(contentType);
   if (!extension) throw new Error('Choose a photo or an MP4, MOV or WebM video.');
   const source = photo ? await publicPhoto(uri) : uri;
-  const bytes =
-    Platform.OS === 'web'
-      ? await (await fetch(source)).arrayBuffer()
-      : await new File(source).arrayBuffer();
+  let bytes: ArrayBuffer;
+  try {
+    bytes =
+      Platform.OS === 'web'
+        ? await (await fetch(source)).arrayBuffer()
+        : await new File(source).arrayBuffer();
+  } finally {
+    if (photo && Platform.OS === 'web' && source.startsWith('blob:')) URL.revokeObjectURL(source);
+  }
   if (!bytes.byteLength || bytes.byteLength > 26214400)
     throw new Error('Choose a file up to 25 MiB.');
   const path = account.id + '/' + randomUUID() + '.' + extension;

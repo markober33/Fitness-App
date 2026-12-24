@@ -59,6 +59,7 @@ export type Scope = (typeof scopes)[number];
 export function leaderboard(data: CommunityData, me: Person, scope: Scope, verifiedOnly = false) {
   const match = (a: string, b: string) =>
     !!a.trim() && a.trim().toLowerCase() === b.trim().toLowerCase();
+  const ranks=new Map<number|null,number>();
   return data.people
     .filter((p) => {
       if (p.score === null || (verifiedOnly && !p.verified)) return false;
@@ -69,7 +70,13 @@ export function leaderboard(data: CommunityData, me: Person, scope: Scope, verif
       if (field !== 'country' && me.country && !match(me.country, p.country)) return false;
       return !((field === 'city' || field === 'county') && me.state && !match(me.state, p.state));
     })
-    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || a.name.localeCompare(b.name));
+    .sort((a, b) => (b.score ?? 0) - (a.score ?? 0) || a.name.localeCompare(b.name))
+    .map((person,index)=>{
+      // Use competition ranks: tied athletes share their place, regardless of name.
+      const rank=ranks.get(person.score) ?? index+1;
+      ranks.set(person.score, rank);
+      return {...person, rank};
+    });
 }
 
 export const challenges = [

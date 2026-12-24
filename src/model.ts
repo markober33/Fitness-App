@@ -14,7 +14,7 @@ export const routes = [
 ] as const;
 export type Route = (typeof routes)[number];
 export const widgets = [
-  'Training',
+  'Sleep',
   'Nutrition',
   'Recovery',
   'Recent activity',
