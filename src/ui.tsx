@@ -235,7 +235,8 @@ export function IconButton({
   onPress,
   disabled,
   style,
-}: Action & { icon: LucideIcon }) {
+  color,
+}: Action & { icon: LucideIcon; color?: string }) {
   const t = useTheme();
   return (
     <Tap
@@ -254,7 +255,7 @@ export function IconButton({
         style,
       ]}
     >
-      <Icon size={20} color={t.ink} strokeWidth={1.9} />
+      <Icon size={20} color={color ?? t.ink} strokeWidth={1.9} />
     </Tap>
   );
 }

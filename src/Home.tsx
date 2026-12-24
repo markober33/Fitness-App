@@ -643,7 +643,11 @@ export function Home() {
                         borderRadius: 20,
                         alignItems: 'center',
                         justifyContent: 'center',
-                        backgroundColor: [t.purple + '2c', t.blue + '27', t.lime + '99'][i],
+                        backgroundColor: [
+                          t.purple + '2c',
+                          t.blue + '27',
+                          t.lime + (t.dark ? '36' : '99'),
+                        ][i],
                       }}
                     >
                       <Txt weight={700} size={11}>

@@ -77,11 +77,11 @@ Scope follows the mobile-first Night-1 directive. Real provider certification, a
 
 ## 5 · Polish
 
-- [ ] Inspect desktop and phone screenshots and adjust spacing and hierarchy.
-- [ ] Check phone widths for overflow.
-- [ ] Exercise dark mode and persistence after reload.
-- [ ] Review validation, empty states and error recovery.
-- [ ] Check for dead controls, debug output and unfinished code.
+- [x] Inspect desktop and phone screenshots and adjust spacing and hierarchy.
+- [x] Check phone widths for overflow.
+- [x] Exercise dark mode and persistence after reload.
+- [x] Review validation, empty states and error recovery.
+- [x] Check for dead controls, debug output and unfinished code.
 
 ## 6 · Growth and delivery
 

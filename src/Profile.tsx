@@ -187,6 +187,7 @@ function Account() {
         throw new Error('Enter your email and a password with at least eight characters.');
       if (mode === 'Sign up') {
         if (!(await signUp(address, password))) {
+          setPassword('');
           setMode(null);
           notify('Check your email to confirm your account, then sign in.');
         }

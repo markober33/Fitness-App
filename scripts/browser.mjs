@@ -9,9 +9,13 @@ import { checkTraining } from './training.mjs';
 import { checkCommunity } from './community.mjs';
 import { checkRecovery } from './recovery.mjs';
 
-if (!existsSync('dist/index.html')) throw new Error('Run npm run build first.');
+import { accounts, buildFixture, sessionOutput } from './accounts.mjs';
+const configured = process.argv[2] === 'accounts';
+if (configured) buildFixture();
+const output = configured ? sessionOutput : 'dist';
+if (!existsSync(output + '/index.html')) throw new Error('Run npm run build first.');
 const server = createServer((req, res) =>
-  serve(req, res, { public: 'dist', rewrites: [{ source: '**', destination: '/index.html' }] }),
+  serve(req, res, { public: output, rewrites: [{ source: '**', destination: '/index.html' }] }),
 );
 server.listen(0, '127.0.0.1');
 await once(server, 'listening');
@@ -232,15 +236,17 @@ async function nutrition(page) {
 }
 try {
   browser = await chromium.launch({ executablePath });
-  const journeys = [
-    ['/', 1280, dashboard],
-    ['/welcome', 390, onboard],
-    ['/', 390, nutrition],
-    ['/recovery', 320, checkRecovery],
-    ['/train', 390, checkTraining],
-    ['/social', 390, checkCommunity],
-    ['/', 1440, layout],
-  ];
+  const journeys = configured
+    ? [['/profile', 390, accounts]]
+    : [
+        ['/', 1280, dashboard],
+        ['/welcome', 390, onboard],
+        ['/', 390, nutrition],
+        ['/recovery', 320, checkRecovery],
+        ['/train', 390, checkTraining],
+        ['/social', 390, checkCommunity],
+        ['/', 1440, layout],
+      ];
   for (const entry of journeys)
     if (!process.argv[2] || entry[2].name === process.argv[2]) await check(...entry);
 } finally {

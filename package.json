@@ -14,9 +14,10 @@
     "test:db": "node --test supabase/test/*.test.mjs",
     "build": "expo export --platform web --max-workers 2 && node scripts/web.mjs",
     "build:native": "expo export --platform ios --platform android --output-dir dist-native --max-workers 2",
-    "verify": "npm run typecheck && npm run lint && npm test && npm run test:db && npm run build && npm run build:native && npm run test:web",
+    "verify": "npm run typecheck && npm run lint && npm test && npm run test:db && npm run build && npm run build:native && npm run test:web && npm run test:accounts",
     "serve": "serve -s dist -l 4173",
-    "test:web": "node scripts/browser.mjs"
+    "test:web": "node scripts/browser.mjs",
+    "test:accounts": "node scripts/browser.mjs accounts"
   },
   "dependencies": {
     "@expo-google-fonts/inter": "^0.4.2",

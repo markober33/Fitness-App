@@ -253,7 +253,7 @@ export function Shell({
   reload: () => void;
 }) {
   const t = useTheme();
-  const { state, route, go, community, userId, cloud } = useApp();
+  const { state, route, go, community, userId, cloud, onboard } = useApp();
   const { width } = useWindowDimensions();
   const mobile = width < 840;
   const scroll = useRef<ScrollView>(null);
@@ -362,6 +362,7 @@ export function Shell({
                 <IconButton
                   label="Quick log"
                   icon={Plus}
+                  color={light.ink}
                   onPress={() => setPanel('log')}
                   style={{ backgroundColor: t.lime, width: 44, height: 44 }}
                 />
@@ -411,13 +412,8 @@ export function Shell({
                   About {brand} ↗
                 </Txt>
               </Tap>
-              {state.sample && (
-                <Button
-                  label="Demo · Set up my profile"
-                  small
-                  variant="ghost"
-                  onPress={() => go('profile')}
-                />
+              {state.sample && !home && route !== 'profile' && mobile && (
+                <Button label="Demo · Set up my profile" small variant="ghost" onPress={onboard} />
               )}
             </Row>
           </Stack>
