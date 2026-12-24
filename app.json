@@ -1,0 +1,45 @@
+{
+  "expo": {
+    "name": "Formbrio",
+    "slug": "formbrio",
+    "scheme": "formbrio",
+    "version": "1.0.0",
+    "userInterfaceStyle": "automatic",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.formbrio.mobile",
+      "infoPlist": { "ITSAppUsesNonExemptEncryption": false }
+    },
+    "android": {
+      "package": "app.formbrio.mobile",
+      "blockedPermissions": ["android.permission.RECORD_AUDIO"]
+    },
+    "web": { "bundler": "metro", "output": "single", "favicon": "./assets/icon.png" },
+    "plugins": [
+      "expo-font",
+      "expo-secure-store",
+      "expo-video",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Scan product barcodes when you choose the scanner.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose a food photo or a photo or video to share.",
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Estimate distance during a GPS session. Formbrio discards precise coordinates."
+        }
+      ]
+    ]
+  }
+}

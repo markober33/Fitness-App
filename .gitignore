@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+dist/
+dist-native/
+coverage/
+*.log
+.env*
+!.env.example
+.DS_Store
+/android/
+/ios/
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+supabase/.temp/
+supabase/.branches/
