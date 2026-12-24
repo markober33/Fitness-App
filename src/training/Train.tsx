@@ -16,7 +16,7 @@ import {
   type LucideIcon,
 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
-import { ImageBackground, View } from 'react-native';
+import { ImageBackground, View, useWindowDimensions } from 'react-native';
 
 import { useApp } from '../context';
 import { offsetDay, uid } from '../model';
@@ -69,6 +69,7 @@ const icons: Record<string, LucideIcon> = {
 
 function Start({ activity, open }: { activity?: boolean; open: Open }) {
   const wide = useWide();
+  const { width } = useWindowDimensions();
   const t = useTheme();
   const label = activity ? 'Log activity' : 'Log strength';
   const Icon = activity ? MapPinned : Dumbbell;
@@ -77,7 +78,7 @@ function Start({ activity, open }: { activity?: boolean; open: Open }) {
       label={label}
       onPress={() => open({ type: activity ? 'activity' : 'strength' })}
       style={{
-        flex: wide ? 1 : undefined,
+        flex: width >= 660 ? 1 : undefined,
         borderRadius: 20,
         overflow: 'hidden',
         backgroundColor: '#101210',
@@ -85,7 +86,14 @@ function Start({ activity, open }: { activity?: boolean; open: Open }) {
     >
       <ImageBackground
         source={activity ? require('../../assets/ride.png') : require('../../assets/lift.png')}
-        style={{ gap: wide ? 32 : 16, padding: wide ? 24 : 18 }}
+        imageStyle={{ width: '100%', height: '100%' }}
+        style={{
+          width: '100%',
+          aspectRatio: 2.75,
+          minHeight: wide ? 158 : 124,
+          justifyContent: 'space-between',
+          padding: wide ? 24 : 18,
+        }}
       >
         <Icon color={t.lime} size={23} />
         <Stack gap={3}>
@@ -468,6 +476,7 @@ function Detail({
 export function Train() {
   const { state, intent, clearIntent } = useApp();
   const wide = useWide();
+  const { width } = useWindowDimensions();
   const [section, setSection] = useState<Section>('Overview');
   const [panel, open] = useState<Panel | null>(null);
   const close = () => open(null);
@@ -497,7 +506,7 @@ export function Train() {
 
   return (
     <>
-      <Stack gap={wide ? 18 : 12} style={{ flexDirection: wide ? 'row' : 'column' }}>
+      <Stack gap={wide ? 18 : 12} style={{ flexDirection: width >= 660 ? 'row' : 'column' }}>
         <Start open={open} />
         <Start activity open={open} />
       </Stack>

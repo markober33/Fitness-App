@@ -1,12 +1,19 @@
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
-import { ActivityIndicator, BackHandler, Platform, View, useColorScheme } from 'react-native';
+import {
+  ActivityIndicator,
+  BackHandler,
+  Linking,
+  Platform,
+  View,
+  useColorScheme,
+} from 'react-native';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { getAccount, onAccountChange, signOut, type Account } from './src/cloud';
 import { AthleteStore, problem } from './src/store';
 import { Context } from './src/context';
-import { routes, type Route, type Profile, brand } from './src/model';
+import { nativeRoute, routes, type Route, type Profile, brand } from './src/model';
 import { Button, Txt, Theme, dark, light } from './src/ui';
 import { Shell } from './src/Shell';
 import { Onboarding } from './src/Profile';
@@ -38,6 +45,26 @@ function Application({ store, reload }: { store: AthleteStore; reload: () => voi
     setIntent(action ?? null);
   }, []);
   const clearIntent = useCallback(() => setIntent(null), []);
+  useEffect(() => {
+    if (web) return;
+    let live = true;
+    const handle = ({ url }: { url: string }) => {
+      const route = nativeRoute(url);
+      if (live && route) go(route);
+    };
+    const listener = Linking.addEventListener('url', handle);
+    void Linking.getInitialURL()
+      .then((url) => {
+        if (url) handle({ url });
+      })
+      .catch(() => {
+        if (live) notify('Unable to open this link.');
+      });
+    return () => {
+      live = false;
+      listener.remove();
+    };
+  }, [go]);
   useEffect(() => {
     if (web) {
       const pop = () => {

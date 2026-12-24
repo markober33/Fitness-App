@@ -121,7 +121,11 @@ export function AttachmentView({ item, post }: { item: Attachment; post?: Post }
                 icon={ArrowUpRight}
                 variant="outline"
                 small
-                onPress={() => routine?go('train','routine:routine-post-'+post.id):go('nutrition','recipe:recipe-post-'+post.id)}
+                onPress={() =>
+                  routine
+                    ? go('train', 'routine:routine-post-' + post.id)
+                    : go('nutrition', 'recipe:recipe-post-' + post.id)
+                }
               />
             ) : (
               <Button

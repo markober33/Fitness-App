@@ -89,6 +89,8 @@ function Hero({ begin, label }: { begin: () => void; label: string }) {
   const detail = planDetails[plan];
   const titleSize = Math.min(90, Math.round(width * (compact ? 0.112 : 0.064)), compact ? 61 : 90);
   const inset = compact ? 20 : Math.min(72, Math.round(width * 0.049));
+  // Anchor the athlete to the right as the panoramic art crops on tablets.
+  const crop = compact ? 48 : Math.max(0, 117 - width / 10);
   const black = '#0d100d';
   return (
     <View style={{ backgroundColor: black, borderRadius: compact ? 22 : 30, overflow: 'hidden' }}>
@@ -101,7 +103,7 @@ function Hero({ begin, label }: { begin: () => void; label: string }) {
       >
         <Image
           source={art[plan]}
-          style={{ height: '100%', width: compact ? '148%' : '100%', left: compact ? '-48%' : 0 }}
+          style={{ height: '100%', width: `${100 + crop}%`, left: `${-crop}%` }}
           resizeMode="cover"
         />
         {compact ? (

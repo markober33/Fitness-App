@@ -3,11 +3,20 @@ import { Platform, View } from 'react-native';
 import { randomUUID } from 'expo-crypto';
 import { RefreshCw } from 'lucide-react-native';
 import { useApp } from '../context';
-import { uid } from '../model';
 import { IconButton, Txt, useTheme } from '../ui';
 
 export function entryId() {
-  return Platform.OS === 'web' && !globalThis.isSecureContext ? uid() : randomUUID();
+  if (Platform.OS !== 'web' || typeof globalThis.crypto?.randomUUID === 'function')
+    return randomUUID();
+  // Older browsers can provide the CSPRNG without the randomUUID helper.
+  if (!globalThis.crypto?.getRandomValues) throw new Error('Use a secure browser to share.');
+  const data = globalThis.crypto.getRandomValues(new Uint8Array(16));
+  data[6] = (data[6] & 0x0f) | 0x40;
+  data[8] = (data[8] & 0x3f) | 0x80;
+  return Array.from(
+    data,
+    (byte, i) => ([4, 6, 8, 10].includes(i) ? '-' : '') + byte.toString(16).padStart(2, '0'),
+  ).join('');
 }
 
 export function Avatar({ name, size = 40 }: { name: string; size?: number }) {

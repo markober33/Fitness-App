@@ -267,10 +267,12 @@ export function Shell({
   const now = new Date();
   const time = now.getHours();
   const greeting =
-    'Good ' +
-    (time < 12 ? 'morning' : time < 18 ? 'afternoon' : 'evening') +
-    ', ' +
-    state.profile.name.trim().split(/\s+/)[0];
+    width < 350
+      ? 'Hi, ' + state.profile.name.split(' ')[0]
+      : 'Good ' +
+        (time < 12 ? 'morning' : time < 18 ? 'afternoon' : 'evening') +
+        ', ' +
+        state.profile.name.trim().split(/\s+/)[0];
   const alerts = community.friendships.filter((f) => !f.accepted && f.recipient === userId);
   const inbox = community.messages
     .filter((m) => m.recipient === userId)
@@ -299,7 +301,7 @@ export function Shell({
             <Row gap={8}>
               <Stack style={{ flex: 1 }} gap={5}>
                 <Txt
-                  size={mobile ? 24 : 34}
+                  size={width < 380 ? 20 : mobile ? 24 : 34}
                   weight={700}
                   style={{ letterSpacing: mobile ? -1 : -1.45 }}
                 >
@@ -389,7 +391,7 @@ export function Shell({
               <Txt color={t.muted}>Saving to your account…</Txt>
             ) : null}
             <Page />
-            {mobile && (
+            {mobile && !home && (
               <Row wrap>
                 {tools.map((r) => (
                   <Button

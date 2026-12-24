@@ -1,6 +1,7 @@
 import { mockCoach, mockFoodPhoto, mockWearable } from './adapters';
 import {
   demo,
+  nativeRoute,
   fresh,
   foods,
   lookup,
@@ -91,4 +92,20 @@ test('concurrent saves preserve ordering and reject only the failed write', asyn
   await expect(one).rejects.toThrow('failed');
   await two;
   expect(log).toEqual([1, 2]);
+});
+
+test('a personal barcode lookup returns a new serving template without overwriting the old meal', () => {
+  const prior = { ...demo(now).meals[0], barcode: '1234567890123', portion: 3 };
+  const food = lookup('1234 5678 90123', [prior]);
+  expect(food?.name).toBe(prior.name);
+  expect(food).not.toHaveProperty('time');
+  expect(food).not.toHaveProperty('portion');
+  expect(food).not.toHaveProperty('barcode');
+  expect(lookup('120000000')).toBeUndefined();
+});
+test('native links accept only known app routes', () => {
+  expect(nativeRoute('formbrio://nutrition?ref=friend')).toBe('nutrition');
+  expect(nativeRoute('formbrio:///train')).toBe('train');
+  expect(nativeRoute('formbrio://unknown')).toBeUndefined();
+  expect(nativeRoute('https://profile')).toBeUndefined();
 });

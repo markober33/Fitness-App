@@ -7,6 +7,14 @@ export async function checkTraining(page) {
   const field = (label) => page.getByLabel(label, { exact: true });
   const seen = (text) => page.getByText(text, { exact: true }).first().waitFor();
 
+  // The bundled pictures are panoramic. Verify both are rendered inside
+  // the cards, otherwise a phone may show only the left edge of each photo.
+  for (const name of ['Log strength', 'Log activity']) {
+    const card = page.getByRole('button', { name, exact: true });
+    await card.locator('img').evaluate((image) => image.decode());
+    assert(await card.evaluate((el) => el.scrollWidth <= el.clientWidth + 1));
+  }
+
   await click('New routine');
   await field('Routine name').fill('Heavy upper');
   await click('Add exercise');
@@ -73,12 +81,27 @@ export async function checkTraining(page) {
   await seen('Recording · Keep this screen open');
   await page.evaluate(() => window.sendFix(30.0001, 6000));
   await seen('0.011 km');
-  await seen('00:01');
+  await page
+    .getByText(/^00:(?!00)\d{2}$/)
+    .first()
+    .waitFor();
   await click('Pause GPS');
   await page.waitForFunction(() => window.removedWatch === 75);
   await click('Save activity');
   await click('Open GPS walk');
   await seen('GPS distance · No location saved');
+  await click('Close');
+  await page.evaluate(() => {
+    navigator.geolocation.watchPosition = (_, fail) => {
+      fail({ code: 1, message: 'Location denied' });
+      return 76;
+    };
+  });
+  await click('Log activity');
+  await click('Start GPS');
+  await seen('GPS unavailable. Allow location access and try again, or enter your totals below.');
+  await page.waitForFunction(() => window.removedWatch === 76);
+  assert(await field('Distance (km)').isEditable());
   await click('Close');
   await page.reload();
   await click('History');

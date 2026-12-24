@@ -49,9 +49,19 @@ function Hero() {
   const info = planDetails[plan];
   const { width } = useWindowDimensions();
   const small = width < 540;
+  // Wide images place the subject at 74% of the source. Keep it just
+  // inside the right edge even when cover crops to a phone-shaped card.
+  const [frame, measure] = useState({ width: 0, height: 0 });
+  const scaledWidth = Math.max(frame.width, frame.height * 2.54);
+  const shift = Math.min(0, frame.width * 0.8 - scaledWidth * 0.744);
+
   const Detail = plan === 'Upper body' ? Dumbbell : RouteIcon;
   return (
     <View
+      onLayout={(event) => {
+        const { width, height } = event.nativeEvent.layout;
+        measure({ width, height });
+      }}
       style={{
         borderRadius: 21,
         overflow: 'hidden',
@@ -67,7 +77,7 @@ function Hero() {
         resizeMode="cover"
         style={[
           StyleSheet.absoluteFill,
-          { width: small ? '119%' : '100%', height: '100%', left: small ? '-14%' : 0 },
+          { width: scaledWidth || '100%', height: '100%', left: shift },
         ]}
       />
       <LinearGradient
@@ -75,6 +85,14 @@ function Hero() {
         locations={[0, 0.48, 1]}
         style={StyleSheet.absoluteFill}
       />
+      {small && (
+        <LinearGradient
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          colors={['#090909ac', '#09090942', '#09090908']}
+          style={StyleSheet.absoluteFill}
+        />
+      )}
       <Row gap={7}>
         <View style={{ width: 8, height: 8, borderRadius: 8, backgroundColor: t.lime }} />
         <Txt size={11} weight={700} color={t.lime} style={{ letterSpacing: 1.65 }}>
@@ -465,6 +483,7 @@ export function Home() {
   const { state, go, community, userId, onboard } = useApp();
   const t = useTheme();
   const wide = useWide();
+  const { width } = useWindowDimensions();
   const [custom, setCustom] = useState(false);
   const mine = community.people.find((p) => p.id === userId);
   const top = mine ? leaderboard(community, mine, 'Friends') : [];
@@ -490,7 +509,8 @@ export function Home() {
             <Button
               key={name}
               label={name}
-              icon={Icon}
+              icon={width < 368 ? undefined : Icon}
+              style={width < 368 ? { paddingHorizontal: 10 } : undefined}
               onPress={() => go(route)}
               small
               variant="outline"
@@ -614,7 +634,7 @@ export function Home() {
                 {top.slice(0, 3).map((p, i) => (
                   <Row key={p.id}>
                     <Txt weight={600} color={t.muted} size={13}>
-                      {i + 1}
+                      {p.rank}
                     </Txt>
                     <View
                       style={{

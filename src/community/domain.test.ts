@@ -84,9 +84,9 @@ describe('competition', () => {
     expect(leaderboard(data, person, 'World', true)).toHaveLength(3);
     expect(leaderboard(data, { ...person, city: '' }, 'City')).toEqual([]);
   });
-  it('assigns the same place to ties and skips the next rank',()=>{
-    const tied=reduceCommunity(data,id,{type:'profile',data:{...person,score:810}});
-    expect(leaderboard(tied,person,'Friends').map(p=>p.rank)).toEqual([1,1,3]);
+  it('assigns the same place to ties and skips the next rank', () => {
+    const tied = reduceCommunity(data, id, { type: 'profile', data: { ...person, score: 810 } });
+    expect(leaderboard(tied, person, 'Friends').map((p) => p.rank)).toEqual([1, 1, 3]);
   });
   it('only publishes region by consent, removes enrollments and drops verification on opt-out', () => {
     const entry = enrollment(id, user.training, challenges[0], null, now);

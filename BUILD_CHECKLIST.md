@@ -29,51 +29,51 @@ Scope follows the mobile-first Night-1 directive. Real provider certification, a
 
 ## 3 · Product
 
-- [ ] Implement a responsive rail and a mobile tab bar.
-- [ ] Support deep links and browser history.
-- [ ] Provide a guided, clean onboarding path with goal and experience.
-- [ ] Personalize the dashboard and start a recommended session.
-- [ ] Inspect weekly progress and recent sessions.
-- [ ] Make quick logging and activity updates actionable.
-- [ ] Search exercises and inspect technique cues.
-- [ ] Create, reuse and edit routines.
-- [ ] Record strength sets, reps and weight.
-- [ ] View records and performance history.
-- [ ] Track outdoor activities with foreground GPS.
-- [ ] Log manual sports and review metrics.
-- [ ] Log meals and inspect daily macro totals.
-- [ ] Provide barcode scan and typed lookup paths.
-- [ ] Review editable simulated photo recognition before logging.
-- [ ] Create, log and share per-serving recipes.
-- [ ] Track sleep, HRV and resting pulse.
-- [ ] Offer clearly labeled wearable simulations.
-- [ ] Explain training suggestions and adapt a weekly plan.
-- [ ] Opt into ratings and view divisions.
-- [ ] Filter leaderboards by friends and regional scopes through global.
-- [ ] Support individual challenges and teams.
-- [ ] Distinguish verified performance from self-reports.
-- [ ] Share posts, achievements, sessions, meals, photos and video.
-- [ ] Save a shared workout as a routine and food as a recipe.
-- [ ] React and reply in the feed.
-- [ ] Manage friendships and direct messages.
-- [ ] Join public and request access to private communities.
-- [ ] Edit profile, sharing defaults and coarse region visibility.
-- [ ] Keep precise location and health data out of automatic sharing.
-- [ ] Switch light, dark and system themes.
-- [ ] Customize visible dashboard sections.
-- [ ] Connect sign-up, sign-in and sign-out when configured.
-- [ ] Present public hero, product proof and feature breakdown.
-- [ ] Include comparison, FAQs and working conversion and referral actions.
+- [x] Implement a responsive rail and a mobile tab bar.
+- [x] Support deep links and browser history.
+- [x] Provide a guided, clean onboarding path with goal and experience.
+- [x] Personalize the dashboard and start a recommended session.
+- [x] Inspect weekly progress and recent sessions.
+- [x] Make quick logging and activity updates actionable.
+- [x] Search exercises and inspect technique cues.
+- [x] Create, reuse and edit routines.
+- [x] Record strength sets, reps and weight.
+- [x] View records and performance history.
+- [x] Track outdoor activities with foreground GPS.
+- [x] Log manual sports and review metrics.
+- [x] Log meals and inspect daily macro totals.
+- [x] Provide barcode scan and typed lookup paths.
+- [x] Review editable simulated photo recognition before logging.
+- [x] Create, log and share per-serving recipes.
+- [x] Track sleep, HRV and resting pulse.
+- [x] Offer clearly labeled wearable simulations.
+- [x] Explain training suggestions and adapt a weekly plan.
+- [x] Opt into ratings and view divisions.
+- [x] Filter leaderboards by friends and regional scopes through global.
+- [x] Support individual challenges and teams.
+- [x] Distinguish verified performance from self-reports.
+- [x] Share posts, achievements, sessions, meals, photos and video.
+- [x] Save a shared workout as a routine and food as a recipe.
+- [x] React and reply in the feed.
+- [x] Manage friendships and direct messages.
+- [x] Join public and request access to private communities.
+- [x] Edit profile, sharing defaults and coarse region visibility.
+- [x] Keep precise location and health data out of automatic sharing.
+- [x] Switch light, dark and system themes.
+- [x] Customize visible dashboard sections.
+- [x] Connect sign-up, sign-in and sign-out when configured.
+- [x] Present public hero, product proof and feature breakdown.
+- [x] Include comparison, FAQs and working conversion and referral actions.
 
 ## 4 · Verification
 
-- [ ] Run strict TypeScript across all modules.
-- [ ] Pass ESLint with zero warnings.
-- [ ] Run Jest and PostgreSQL integration tests.
-- [ ] Export production web assets.
-- [ ] Bundle iOS and Android JavaScript.
-- [ ] Serve web output and check landing and application routes.
-- [ ] Exercise representative user journeys headlessly.
+- [x] Run strict TypeScript across all modules.
+- [x] Pass ESLint with zero warnings.
+- [x] Run Jest and PostgreSQL integration tests.
+- [x] Export production web assets.
+- [x] Bundle iOS and Android JavaScript.
+- [x] Serve web output and check landing and application routes.
+- [x] Exercise representative user journeys headlessly.
 
 ## 5 · Polish
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { View, Platform } from 'react-native';
-import { CameraView, useCameraPermissions } from 'expo-camera';
+import { View } from 'react-native';
+import { Scanner } from './Scanner';
 import { launchImageLibraryAsync } from 'expo-image-picker';
 import {
   ArrowLeft,
@@ -18,6 +18,7 @@ import {
 } from 'lucide-react-native';
 import { mockFoodPhoto } from './adapters';
 import {
+  barcodeNumber,
   foods,
   lookup,
   totals,
@@ -70,12 +71,14 @@ const number = (v: number) => Math.round(v * 10) / 10;
 type Mode = 'find' | 'photo' | 'barcode' | 'meal' | 'recipe';
 function FoodForm({
   item,
+  barcode,
   day,
   mode,
   back,
   close,
 }: {
   item: Recipe | Meal;
+  barcode: string;
   day: number;
   mode: 'meal' | 'recipe';
   back: () => void;
@@ -122,6 +125,7 @@ function FoodForm({
         portion: qty,
         meal,
         time: existing?.time ?? day,
+        barcode: existing?.barcode || barcode || undefined,
         id: existing?.id ?? uid(),
       };
       update((s) => ({ ...s, meals: [entry, ...s.meals.filter((m) => m.id !== entry.id)] }));
@@ -140,6 +144,11 @@ function FoodForm({
         maxLength={120}
         onChangeText={setName}
       />
+      {!!barcode && (
+        <Txt size={13} color={t.muted}>
+          Barcode {barcode} · Saved with this meal for future scans.
+        </Txt>
+      )}
       {recipe ? (
         <>
           <Field
@@ -215,58 +224,24 @@ function FoodForm({
     </>
   );
 }
-function BarcodeLookup({ choose, manual }: { choose: (r: Recipe) => void; manual: () => void }) {
+function BarcodeLookup({ choose }: { choose: (r: Recipe, barcode: string) => void }) {
+  const { state } = useApp();
   const [code, setCode] = useState('');
-  const [scanning, scan] = useState(false);
-  const [permission, ask] = useCameraPermissions();
   const t = useTheme();
   const [error, fail] = useState('');
   function find(raw: string) {
-    scan(false);
     setCode(raw);
-    const item = lookup(raw);
-    if (item) choose(item);
+    const item = lookup(raw, state.meals);
+    if (item) choose(item, barcodeNumber(raw));
     else fail('No match in the offline catalog. Enter the values from the package.');
   }
   return (
     <>
       <Txt color={t.muted}>
-        The offline catalog includes three packaged foods. Try 3017620422003 for a 15 g serving of
-        hazelnut spread.
+        Scan an item you’ve logged before or enter its label once to reuse it. Try 3017620422003 for
+        a 15 g serving of hazelnut spread.
       </Txt>
-      {scanning ? (
-        <>
-          <View style={{ height: 230, borderRadius: 16, overflow: 'hidden' }}>
-            <CameraView
-              style={{ flex: 1 }}
-              barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e'] }}
-              onBarcodeScanned={(result) => find(result.data)}
-              onMountError={() => {
-                scan(false);
-                fail('Camera unavailable. Enter the barcode below.');
-              }}
-            />
-          </View>
-          <Button label="Stop scanning" variant="soft" onPress={() => scan(false)} />
-        </>
-      ) : Platform.OS !== 'web' ? (
-        <Button
-          icon={Camera}
-          label="Scan with camera"
-          onPress={async () => {
-            try {
-              if (permission?.granted || (await ask()).granted) {
-                fail('');
-                scan(true);
-              } else fail('Enable camera access in device settings or type the code.');
-            } catch {
-              fail('Camera unavailable. Enter the code manually.');
-            }
-          }}
-        />
-      ) : (
-        <Txt>Camera scanning is available in the mobile app.</Txt>
-      )}
+      <Scanner onRead={find} onError={fail} />
       <Field
         label="Barcode number"
         keyboardType="number-pad"
@@ -276,7 +251,11 @@ function BarcodeLookup({ choose, manual }: { choose: (r: Recipe) => void; manual
       />
       {error && <Txt color={t.danger}>{error}</Txt>}
       <Button label="Look up product" disabled={!code.trim()} onPress={() => find(code)} />
-      <Button label="Enter manually" variant="soft" onPress={manual} />
+      <Button
+        label="Enter manually"
+        variant="soft"
+        onPress={() => choose(blank, barcodeNumber(code))}
+      />
     </>
   );
 }
@@ -295,6 +274,7 @@ function AddFood({
   const t = useTheme();
   const [selected, set] = useState<Recipe | Meal>(food);
   const { state } = useApp();
+  const [barcode, remember] = useState('barcode' in food ? (food.barcode ?? '') : '');
   const [search, query] = useState('');
   const [examples, suggest] = useState<Recipe[]>([]);
   const [error, fail] = useState('');
@@ -303,14 +283,19 @@ function AddFood({
     ...foods.filter((r) => !state.recipes.some((saved) => saved.name === r.name)),
   ];
   const matches = library.filter((r) => r.name.toLowerCase().includes(search.trim().toLowerCase()));
-  const choose = (r: Recipe) => {
+  const choose = (r: Recipe, code = '') => {
+    remember(code);
     set(r);
     setMode('meal');
   };
   async function pick() {
     try {
       const r = await launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.6 });
-      if (!r.canceled) suggest(mockFoodPhoto.suggest(r.assets[0].uri));
+      if (!r.canceled) {
+        const uri = r.assets[0].uri;
+        suggest(mockFoodPhoto.suggest(uri));
+        if (uri.startsWith('blob:')) URL.revokeObjectURL(uri);
+      }
     } catch (e) {
       fail(problem(e));
     }
@@ -394,10 +379,11 @@ function AddFood({
           <Button variant="soft" label="Back to foods" onPress={() => setMode('find')} />
         </>
       ) : mode === 'barcode' ? (
-        <BarcodeLookup choose={choose} manual={() => choose(blank)} />
+        <BarcodeLookup choose={choose} />
       ) : (
         <FoodForm
           item={selected}
+          barcode={barcode}
           mode={mode}
           day={day}
           close={close}

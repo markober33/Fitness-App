@@ -61,7 +61,7 @@ export type Recipe = Nutrients & {
   ingredients: string;
   instructions: string;
 };
-export type Meal = Recipe & { time: number; portion: number; meal: string };
+export type Meal = Recipe & { time: number; portion: number; meal: string; barcode?: string };
 export type Reading = {
   time: number;
   sleep: number;
@@ -175,9 +175,23 @@ const catalog: Record<string, number> = {
   '3017620422003': 13,
   '3068320055008': 14,
 };
-export function lookup(code: string) {
+export function barcodeNumber(code: string) {
   const clean = code.replace(/[ -]/g, '');
-  return /^\d{8,14}$/.test(clean) ? foods[catalog[clean]] : undefined;
+  return /^(?:\d{8}|\d{12,14})$/.test(clean) ? clean : '';
+}
+export function lookup(code: string, history: Meal[] = []): Recipe | undefined {
+  const clean = barcodeNumber(code);
+  if (!clean) return;
+  const found = history.find((m) => m.barcode === clean);
+  if (!found) return foods[catalog[clean]];
+  // Project only the food description and serving data. A subsequent scan
+  // creates a new meal, never an edit to the previous day's entry.
+  const { id, name, kcal, protein, carbs, fat, ingredients, instructions, servings } = found;
+  return { id, name, kcal, protein, carbs, fat, ingredients, instructions, servings };
+}
+export function nativeRoute(url: string): Route | undefined {
+  const name = /^formbrio:\/\/\/?([a-z]+)\/?(?:[?#].*)?$/.exec(url)?.[1];
+  return routes.find((route) => route === name);
 }
 export const nutrients = ['kcal', 'protein', 'carbs', 'fat'] as const;
 export function recipeError(r: Recipe, portion: number) {
